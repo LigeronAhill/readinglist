@@ -1,0 +1,48 @@
+package home
+
+import (
+	"readinglist/internal/layout"
+)
+
+templ HomePage() {
+	@layout.Layout(layout.LayoutProps{
+		Title: "My Reading List",
+		Description: "Want to read more?",
+	}) {
+		<header class="header">
+			<h1>My Reading List</h1>
+		</header>
+		<main class="main-content">
+			<div class="book-list">
+				<button hx-get="/books" hx-target=".book-list">Show Books</button>
+			</div>
+			<div class="book-form">
+				<div class="add-book-form">
+					<h2>What do you want to read?</h2>
+					<form
+						hx-post="/books"
+						hx-target=".book-list ul"
+						hx-swap="beforeend"
+						hx-on::after-request="document.querySelector('form').reset()"
+					>
+						<input
+							id="title"
+							name="title"
+							placeholder="title"
+							type="text"
+							required
+						/>
+						<input
+							id="author"
+							name="author"
+							placeholder="author"
+							type="text"
+							required
+						/>
+						<button>Add</button>
+					</form>
+				</div>
+			</div>
+		</main>
+	}
+}

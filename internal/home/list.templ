@@ -1,0 +1,11 @@
+package home
+
+import "readinglist/internal/models"
+
+templ List(books []*models.Book) {
+	<ul>
+		for _, book := range books {
+			@Book(book)
+		}
+	</ul>
+}
