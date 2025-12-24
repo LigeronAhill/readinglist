@@ -1,0 +1,38 @@
+package books
+
+import (
+	"fmt"
+	"readinglist/internal/models"
+)
+
+templ BookForm(book *models.Book) {
+	<form
+		hx-put={ templ.SafeURL(fmt.Sprintf("/books/%d", book.ID)) }
+		hx-swap="outerHTML"
+		class="w-full col-span-3 flex justify-evenly gap-3 max-sm:flex-col max-sm:w-[70%] max-sm:justify-center max-sm:items-center py-8"
+	>
+		<input
+			id="title"
+			name="title"
+			placeholder="Title"
+			type="text"
+			required
+			value={ book.Title }
+			class="bg-slate-200 text-sm text-slate-800 focus:outline-slate-800 focus:border-none rounded-base block w-full px-3 py-2.5 shadow-xs placeholder:text-slate-400 rounded-xl h-12"
+		/>
+		<input
+			id="author"
+			name="author"
+			placeholder="Author"
+			type="text"
+			required
+			value={ book.Author }
+			class="bg-slate-200 text-sm text-slate-800 focus:outline-slate-800 focus:border-none rounded-base block w-full px-3 py-2.5 shadow-xs placeholder:text-slate-400 rounded-xl h-12"
+		/>
+		<button
+			class="w-48 cursor-pointer text-white h-12 rounded-xl shadow-xs hover:bg-white hover:text-red-900 bg-red-700 shadow-xl"
+		>
+			Confirm
+		</button>
+	</form>
+}

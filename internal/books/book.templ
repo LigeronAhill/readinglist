@@ -1,0 +1,29 @@
+package books
+
+import (
+	"fmt"
+	"readinglist/internal/models"
+)
+
+templ Book(book *models.Book) {
+	{{ bookID := fmt.Sprintf("%d", book.ID) }}
+	<li data-id={ bookID } class="col-span-3 grid grid-cols-subgrid bg-slate-400 rounded-xl items-center justify-center px-2">
+		<div
+			hx-get={ templ.SafeURL(fmt.Sprintf("/books/edit/%d", book.ID)) }
+			hx-target={ fmt.Sprintf("li[data-id=\"%d\"]", book.ID) }
+			hx-swap="outerHTML"
+			class="col-span-2 flex flex-col gap-2 p-4"
+		>
+			<h3 class="text-xl font-bold text-wrap">{ book.Title }</h3>
+			<p class="text-slate-200">{ book.Author }</p>
+		</div>
+		<button
+			hx-delete={ templ.SafeURL(fmt.Sprintf("/books/%d", book.ID)) }
+			hx-target={ fmt.Sprintf("li[data-id=\"%d\"]", book.ID) }
+			hx-swap="outerHTML"
+			class="cursor-pointer border-2 border-red-700 text-white h-12 rounded-xl shadow-xs hover:bg-white hover:text-red-700 w-12 h-12 mr-6"
+		>
+			❌
+		</button>
+	</li>
+}

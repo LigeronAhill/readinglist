@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"readinglist/internal/books"
 	"readinglist/internal/db"
 	"readinglist/internal/home"
 )
@@ -32,7 +33,10 @@ func run(ctx context.Context) error {
 
 	fs := http.FileServer(http.Dir("./static"))
 	mux.Handle("GET /static/", http.StripPrefix("/static/", fs))
-	home.New(store, mux)
+
+	home.Serve(mux)
+	books.Serve(store, mux)
+
 	slog.Info("🚀 Starting server", slog.String("port", port))
 	return http.ListenAndServe(fmt.Sprintf(":%s", port), mux)
 }

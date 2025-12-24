@@ -1,0 +1,15 @@
+package books
+
+import "readinglist/internal/models"
+
+templ List(books []*models.Book) {
+	if len(books) > 0 {
+		<ul class="grid grid-cols-[1fr_1fr_auto] gap-2">
+			for _, book := range books {
+				@Book(book)
+			}
+		</ul>
+	} else {
+		<p>No books yet...</p>
+	}
+}

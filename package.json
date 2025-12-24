@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "prettier": "^3.7.4",
+    "prettier-plugin-templ-script": "^1.0.0"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  }
+}

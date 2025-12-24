@@ -7,11 +7,14 @@ set dotenv-load := true
 default:
     just --list
 
-run: gen
+run: gen tailwind
     go run cmd/server/main.go
 
 gen:
     go tool templ generate
+
+tailwind:
+    npx @tailwindcss/cli -i ./input.css -o ./static/styles/main.css --watch
 
 install:
     go get -tool github.com/a-h/templ/cmd/templ@latest

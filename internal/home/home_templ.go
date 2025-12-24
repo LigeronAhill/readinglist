@@ -8,9 +8,7 @@ package home
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import (
-	"readinglist/internal/layout"
-)
+import "readinglist/internal/layout"
 
 func HomePage() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
@@ -45,7 +43,46 @@ func HomePage() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<header class=\"header\"><h1>My Reading List</h1></header><main class=\"main-content\"><div class=\"book-list\"><button hx-get=\"/books\" hx-target=\".book-list\">Show Books</button></div><div class=\"book-form\"><div class=\"add-book-form\"><h2>What do you want to read?</h2><form hx-post=\"/books\" hx-target=\".book-list ul\" hx-swap=\"beforeend\" hx-on::after-request=\"document.querySelector('form').reset()\"><input id=\"title\" name=\"title\" placeholder=\"title\" type=\"text\" required> <input id=\"author\" name=\"author\" placeholder=\"author\" type=\"text\" required> <button>Add</button></form></div></div></main>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<header class=\"text-center text-2xl font-bold py-8\"><h1>My Reading List</h1></header><main class=\"max-w-[1200px] mx-auto\"><div class=\"flex items-center justify-center mb-6 w-full\"><div class=\"relative max-sm:w-[95%] w-[75%] mb-1\"><input hx-post=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var3 string
+			templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(templ.SafeURL("/books/search"))
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/home/home.templ`, Line: 17, Col: 46}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\" hx-trigger=\"keyup changed delay:300ms\" hx-target=\"#booklist\" type=\"search\" name=\"search\" placeholder=\"Search by title...\" class=\"text-sm flex h-12 w-full items-center rounded-xl ring-1 ring-gray-200 bg-slate-200 text-slate-800 pl-12 pr-4\"> <span class=\"absolute left-5 top-0 flex h-12 items-center justify-center\"><svg class=\"text-slate-500\" viewbox=\"0 0 22 22\" width=\"22\" height=\"22\" fill=\"currentColor\"><path d=\"M20.3,22l-6.8-6.8c-1.5,1.1-3.3,1.7-5.1,1.7l0,0H8.3C3.7,16.9,0,13.2,0,8.6c0,0,0,0,0,0V8.5l0,0C0,3.8,3.8,0,8.5,0 S17,3.8,17,8.5c0,1.9-0.6,3.7-1.7,5.2l0,0l6.7,6.8L20.3,22z M8.5,2.3c-3.4,0-6.2,2.8-6.2,6.2s2.8,6.2,6.2,6.2c3.4,0,6.2-2.8,6.2-6.2 C14.7,5.1,11.9,2.3,8.5,2.3L8.5,2.3L8.5,2.3z\"></path></svg></span></div></div><div id=\"booklist\" class=\"mx-auto w-full grid grid-cols-1 items-center justify-center mb-16\"><button hx-get=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var4 string
+			templ_7745c5c3_Var4, templ_7745c5c3_Err = templ.JoinStringErrs(templ.SafeURL("/books"))
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/home/home.templ`, Line: 42, Col: 37}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var4))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "\" hx-target=\"#booklist\" class=\"rounded-xl bg-red-700 text-white h-12 w-32 shadow-xl self-center justify-self-center shadow-2xl cursor-pointer\">Show Books</button></div><div class=\"book-form\"><div class=\"flex flex-col items-center justify-center w-full\"><h2 class=\"text-2xl font-bold mb-12 text-center\">What do you want to read?</h2><form hx-post=\"")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			var templ_7745c5c3_Var5 string
+			templ_7745c5c3_Var5, templ_7745c5c3_Err = templ.JoinStringErrs(templ.SafeURL("/books"))
+			if templ_7745c5c3_Err != nil {
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `internal/home/home.templ`, Line: 53, Col: 39}
+			}
+			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var5))
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "\" hx-target=\"#booklist ul\" hx-swap=\"beforeend\" hx-on::after-request=\"document.querySelector('form').reset()\" class=\"w-full flex justify-evenly gap-3 max-sm:flex-col max-sm:w-[70%] max-sm:justify-center max-sm:items-center\"><input id=\"title\" name=\"title\" placeholder=\"Title\" type=\"text\" required class=\"bg-slate-200 text-sm text-slate-800 focus:outline-slate-800 focus:border-none rounded-base block w-full px-3 py-2.5 shadow-xs placeholder:text-slate-400 rounded-xl h-12\"> <input id=\"author\" name=\"author\" placeholder=\"Author\" type=\"text\" required class=\"bg-slate-200 text-sm text-slate-800 focus:outline-slate-800 focus:border-none rounded-base block w-full px-3 py-2.5 shadow-xs placeholder:text-slate-400 rounded-xl h-12\"> <button class=\"w-48 cursor-pointer text-white h-12 rounded-xl shadow-xs hover:bg-white hover:text-red-900 bg-red-700 shadow-xl\">Add</button></form></div></div></main>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

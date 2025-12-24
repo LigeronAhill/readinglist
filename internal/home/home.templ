@@ -1,45 +1,80 @@
 package home
 
-import (
-	"readinglist/internal/layout"
-)
+import "readinglist/internal/layout"
 
 templ HomePage() {
 	@layout.Layout(layout.LayoutProps{
-		Title: "My Reading List",
+		Title:       "My Reading List",
 		Description: "Want to read more?",
 	}) {
-		<header class="header">
+		<header class="text-center text-2xl font-bold py-8">
 			<h1>My Reading List</h1>
 		</header>
-		<main class="main-content">
-			<div class="book-list">
-				<button hx-get="/books" hx-target=".book-list">Show Books</button>
+		<main class="max-w-[1200px] mx-auto">
+			<div class="flex items-center justify-center mb-6 w-full">
+				<div class="relative max-sm:w-[95%] w-[75%] mb-1">
+					<input
+						hx-post={ templ.SafeURL("/books/search") }
+						hx-trigger="keyup changed delay:300ms"
+						hx-target="#booklist"
+						type="search"
+						name="search"
+						placeholder="Search by title..."
+						class="text-sm flex h-12 w-full items-center rounded-xl ring-1 ring-gray-200 bg-slate-200 text-slate-800 pl-12 pr-4"
+					/>
+					<span class="absolute left-5 top-0 flex h-12 items-center justify-center">
+						<svg
+							class="text-slate-500"
+							viewbox="0 0 22 22"
+							width="22"
+							height="22"
+							fill="currentColor"
+						>
+							<path
+								d="M20.3,22l-6.8-6.8c-1.5,1.1-3.3,1.7-5.1,1.7l0,0H8.3C3.7,16.9,0,13.2,0,8.6c0,0,0,0,0,0V8.5l0,0C0,3.8,3.8,0,8.5,0 S17,3.8,17,8.5c0,1.9-0.6,3.7-1.7,5.2l0,0l6.7,6.8L20.3,22z M8.5,2.3c-3.4,0-6.2,2.8-6.2,6.2s2.8,6.2,6.2,6.2c3.4,0,6.2-2.8,6.2-6.2 C14.7,5.1,11.9,2.3,8.5,2.3L8.5,2.3L8.5,2.3z"
+							></path>
+						</svg>
+					</span>
+				</div>
+			</div>
+			<div id="booklist" class="mx-auto w-full grid grid-cols-1 items-center justify-center mb-16">
+				<button
+					hx-get={ templ.SafeURL("/books") }
+					hx-target="#booklist"
+					class="rounded-xl bg-red-700 text-white h-12 w-32 shadow-xl self-center justify-self-center shadow-2xl cursor-pointer"
+				>
+					Show Books
+				</button>
 			</div>
 			<div class="book-form">
-				<div class="add-book-form">
-					<h2>What do you want to read?</h2>
+				<div class="flex flex-col items-center justify-center w-full">
+					<h2 class="text-2xl font-bold mb-12 text-center">What do you want to read?</h2>
 					<form
-						hx-post="/books"
-						hx-target=".book-list ul"
+						hx-post={ templ.SafeURL("/books") }
+						hx-target="#booklist ul"
 						hx-swap="beforeend"
 						hx-on::after-request="document.querySelector('form').reset()"
+						class="w-full flex justify-evenly gap-3 max-sm:flex-col max-sm:w-[70%] max-sm:justify-center max-sm:items-center"
 					>
 						<input
 							id="title"
 							name="title"
-							placeholder="title"
+							placeholder="Title"
 							type="text"
 							required
+							class="bg-slate-200 text-sm text-slate-800 focus:outline-slate-800 focus:border-none rounded-base block w-full px-3 py-2.5 shadow-xs placeholder:text-slate-400 rounded-xl h-12"
 						/>
 						<input
 							id="author"
 							name="author"
-							placeholder="author"
+							placeholder="Author"
 							type="text"
 							required
+							class="bg-slate-200 text-sm text-slate-800 focus:outline-slate-800 focus:border-none rounded-base block w-full px-3 py-2.5 shadow-xs placeholder:text-slate-400 rounded-xl h-12"
 						/>
-						<button>Add</button>
+						<button
+							class="w-48 cursor-pointer text-white h-12 rounded-xl shadow-xs hover:bg-white hover:text-red-900 bg-red-700 shadow-xl"
+						>Add</button>
 					</form>
 				</div>
 			</div>

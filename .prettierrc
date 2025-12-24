@@ -1,0 +1,11 @@
+{
+  "plugins": ["prettier-plugin-templ-script"],
+  "overrides": [
+    {
+      "files": ["*.templ"],
+      "options": {
+        "parser": "templ"
+      }
+    }
+  ]
+}
